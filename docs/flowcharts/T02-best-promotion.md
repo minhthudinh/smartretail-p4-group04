@@ -6,7 +6,7 @@ Core function of P4 (brief section 5, session 1 row). Code: `src/pricing.cpp`.
 
 Rule from the brief: a promotion applies only when quantity ≥ min_quantity; if several qualify, take the highest discount.
 
-![bestPromotion flowchart](T02-best-promotion.png)
+![bestPromotion flowchart](T02-best-promotion.drawio.png)
 
 ### Pseudocode
 
