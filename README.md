@@ -62,7 +62,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T01 | Repo skeleton, structs, README | .gitignore, PR template, src/main.cpp, README.md | Thư | Kha | not needed |#1, #2, #3, #5, #6, #7, #9|
 | T02 | Best promotion and final price (**core function**) | bestPromotion(), finalPrice() | Thư | Thy | yes | #8 |
 | T03 | Menu loop and program entry | showMenu(), main() | Thư | An | yes | |
-| T04 | String and number utilities | splitLine(), toInt(), toLower(), formatMoney() | An | Thư | yes | |
+| T04 | String and number utilities | splitLine(), toInt(), toLower(), formatMoney() | An | Thư | yes |#10 |
 | T05 | Read products.csv and inventory.csv | loadProducts(), loadInventory() | Thy | An | yes | |
 | T06 | Architecture doc | docs/architecture.md | Kha | An | not needed | |
 | T07 | Read promotions.csv (skip bad lines) | loadPromotions() | Kha | Thy | yes | |
@@ -77,4 +77,4 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 - Claude (Thư): GitHub workflow, README structure, and help with the T02 code and flowchart (tested and checked by Thư).
 - Claude (Kha): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Kha.
 - Claude (Thy): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Thy.
-- Claude (An): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by An.
+- Gemini (An): used to clarify C++17 constraints (avoiding stoi, handling \r and integer overflow), verify edge cases for splitLine/toInt/formatMoney, format Markdown pseudocode, and troubleshoot Git workflow.
