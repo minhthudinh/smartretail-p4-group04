@@ -104,7 +104,7 @@
             INCREMENT count
             IF count == 3 AND i > 0 THEN
                 SET result = "," + result
-                count = 0
+                SET count = 0
             END IF
         END FOR
 

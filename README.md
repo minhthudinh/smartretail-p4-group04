@@ -77,4 +77,4 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 - Claude (Thư): GitHub workflow, README structure, and help with the T02 code and flowchart (tested and checked by Thư).
 - Claude (Kha): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Kha.
 - Claude (Thy): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Thy.
-- Gemini (An): clarified C++17 constraints (no stoi, \r handling, integer overflow), checked edge cases for splitLine/toInt/formatMoney, and helped with pseudocode formatting and Git commands. The code was written and checked by An.
+- Gemini (An): used to clarify C++17 constraints (avoiding stoi, handling \r and integer overflow), verify edge cases for splitLine/toInt/formatMoney, format Markdown pseudocode, and troubleshoot Git workflow.
