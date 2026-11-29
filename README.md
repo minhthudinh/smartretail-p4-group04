@@ -77,4 +77,4 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 - Claude (Thư): GitHub workflow, README structure, and help with the T02 code and flowchart (tested and checked by Thư).
 - Claude (Kha): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Kha.
 - Claude (Thy): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Thy.
-- Claude (An): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by An.
+- Gemini (An): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by An.
