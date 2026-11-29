@@ -60,7 +60,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 |----|------|-----------------|----------|----------|-----------|----|
 | T01 | Repo skeleton, structs, README | .gitignore, PR template, src/main.cpp, README.md | Thư | Kha | not needed | #1, #5, #6, #7 |
-| T02 | Best promotion and final price (**core function**) | bestPromotion(), finalPrice() | Thư | Thy | yes | |
+| T02 | Best promotion and final price (**core function**) | bestPromotion(), finalPrice() | Thư | Thy | yes | #8 |
 | T03 | Menu loop and program entry | showMenu(), main() | Thư | An | yes | |
 | T04 | String and number utilities | splitLine(), toInt(), toLower(), formatMoney() | An | Thư | yes | |
 | T05 | Read products.csv and inventory.csv | loadProducts(), loadInventory() | Thy | An | yes | |
@@ -74,7 +74,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T13 | Test cases TC01–TC07 | tests/test_cases.md, tests/expected/ | Thy | An | not needed | |
 
 ## AI usage
-- Claude (Thư): used to learn the GitHub workflow (pull requests, reviews, branch protection) and to get a suggested README structure. The content was checked with the project brief by the team.
+- Claude (Thư): GitHub workflow, README structure, and help with the T02 code and flowchart (tested and checked by Thư).
 - Claude (Kha): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Kha.
 - Claude (Thy): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by Thy.
 - Claude (An): used to understand the requirements of the brief and to ask about C++ syntax. The code was written and checked by An.
