@@ -59,7 +59,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 |----|------|-----------------|----------|----------|-----------|----|
-| T01 | Repo skeleton, structs, README | .gitignore, PR template, src/main.cpp, README.md | Thư | Kha | not needed | #1, #5, #6, #7 |
+| T01 | Repo skeleton, structs, README | .gitignore, PR template, src/main.cpp, README.md | Thư | Kha | not needed |#1, #2, #3, #5, #6, #7, #9|
 | T02 | Best promotion and final price (**core function**) | bestPromotion(), finalPrice() | Thư | Thy | yes | #8 |
 | T03 | Menu loop and program entry | showMenu(), main() | Thư | An | yes | |
 | T04 | String and number utilities | splitLine(), toInt(), toLower(), formatMoney() | An | Thư | yes | |
