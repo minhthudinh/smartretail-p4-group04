@@ -49,6 +49,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 - The first line of each CSV file is a header.
 - If a product has no stock line for the store, its stock is 0.
 - Stock is only deducted in memory, the CSV files are not changed.
+- min_quantity must be an integer >= 1. Rows where it is not a number or is less than 1 are skipped with a warning.
 
 ## Boundaries
 - The program only reads and shows data, it does not save anything to files.
