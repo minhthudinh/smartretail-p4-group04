@@ -64,7 +64,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T03 | Menu loop and program entry | showMenu(), main() | Thư | An | yes | |
 | T04 | String and number utilities | splitLine(), toInt(), toLower(), formatMoney() | An | Thư | yes |#10 |
 | T05 | Read products.csv and inventory.csv | loadProducts(), loadInventory() | Thy | An | yes | |
-| T06 | Architecture doc | docs/architecture.md | Kha | An | not needed | |
+| T06 | Architecture doc | docs/architecture.md | Kha | An | not needed |#13 |
 | T07 | Read promotions.csv (skip bad lines) | loadPromotions() | Kha | Thy | yes | |
 | T08 | Key 1: search product | searchProduct() | Kha | Thư | yes | |
 | T09 | Keys 2, 3: inventory, promotion | getStock(), checkInventory(), stockStatus(), checkPromotion() | An | Kha | yes | |
