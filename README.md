@@ -49,6 +49,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 - The first line of each CSV file is a header.
 - If a product has no stock line for the store, its stock is 0.
 - Stock is only deducted in memory, the CSV files are not changed.
+- min_quantity must be an integer >= 1. Rows where it is not a number or is less than 1 are skipped with a warning.
 
 ## Boundaries
 - The program only reads and shows data, it does not save anything to files.
@@ -63,9 +64,9 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T02 | Best promotion and final price (**core function**) | bestPromotion(), finalPrice() | Thư | Thy | yes | #8 |
 | T03 | Menu loop and program entry | showMenu(), main() | Thư | An | yes | |
 | T04 | String and number utilities | splitLine(), toInt(), toLower(), formatMoney() | An | Thư | yes |#10 |
-| T05 | Read products.csv and inventory.csv | loadProducts(), loadInventory() | Thy | An | yes |#11|
-| T06 | Architecture doc | docs/architecture.md | Kha | An | not needed |#13 |
-| T07 | Read promotions.csv (skip bad lines) | loadPromotions() | Kha | Thy | yes | |
+| T05 | Read products.csv and inventory.csv | loadProducts(), loadInventory() | Thy | An | yes | #11 |
+| T06 | Architecture doc | docs/architecture.md | Kha | An | not needed | #13 |
+| T07 | Read promotions.csv (skip bad lines) | loadPromotions() | Kha | Thy | yes | #12 |
 | T08 | Key 1: search product | searchProduct() | Kha | Thư | yes | |
 | T09 | Keys 2, 3: inventory, promotion | getStock(), checkInventory(), stockStatus(), checkPromotion() | An | Kha | yes | |
 | T10 | Sort and recursive binary search | sortProducts(), findProduct() | Thy | Thư | yes | |
