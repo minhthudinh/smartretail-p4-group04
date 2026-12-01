@@ -1,6 +1,8 @@
 # T07 -- Load promotions (Kha)
 
-## loadPromotions(folder, products, promotions)
+## 1. loadPromotions(folder, products, promotions)
+
+Flowchart: `T07-load-promotions.png` (source: `T07-load-promotions.drawio`)
 
 ![loadPromotions flowchart](T07-load-promotions.png)
 
@@ -23,9 +25,9 @@ FUNCTION loadPromotions(folder, products, promotions)
 
         fields = splitLine(line, ',')
 
-        IF fields has not exactly 4 elements THEN
+        IF fields does not have exactly 4 elements THEN
             WARN "expected 4 fields"; CONTINUE
-        IF fields[1] (product_id) is not in products THEN
+        IF productExists(products, fields[1]) is false THEN
             WARN "unknown product <id>"; CONTINUE
         IF toInt(fields[2], discount) is false THEN
             WARN "discount is not a number"; CONTINUE
@@ -45,12 +47,20 @@ END FUNCTION
 (WARN = print "Warning: promotions.csv line <lineNumber> skipped (<reason>)" to cerr)
 ```
 
-## productExists(products, productId)  (hàm phụ, static)
+## 2. productExists(products, productId)
+
+Flowchart: `T07-product-exists.png` (source: `T07-product-exists.drawio`)
+
+![productExists flowchart](T07-product-exists.png)
+
+### Pseudocode
 
 ```
 FUNCTION productExists(products, productId)
-    FOR each product p in products
-        IF p.productId == productId THEN RETURN true
+    FOR i = 0 TO products.size() - 1
+        IF products[i].productId == productId THEN
+            RETURN true
+        END IF
     END FOR
     RETURN false
 END FUNCTION
