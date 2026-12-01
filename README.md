@@ -75,6 +75,6 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 
 ## AI usage
 - Claude (Thư): GitHub workflow, README structure, and help with the T02 code and flowchart (tested and checked by Thư).
+- Claude (Thy): used to write and check the T05 code, flowcharts and pseudocode, and to help with Git. Thy drew the flowcharts in draw.io, tested the code and checked it against the flowcharts.
 - Claude (Kha): used to understand the requirements of the brief, ask about C++ syntax, and draft docs/architecture.md (reviewed and verified by Kha).
-- Claude (Thy): used to write and check the T05 code, flowcharts and pseudocode, and to help with Git. The code was tested and checked by Thy.
 - Gemini (An): used to clarify C++17 constraints (avoiding stoi, handling \r and integer overflow), verify edge cases for splitLine/toInt/formatMoney, format Markdown pseudocode, and troubleshoot Git workflow.
