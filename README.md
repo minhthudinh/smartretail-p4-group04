@@ -62,7 +62,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 |----|------|-----------------|----------|----------|-----------|----|
 | T01 | Repo skeleton, structs, README | .gitignore, PR template, src/main.cpp, README.md | Thư | Kha | not needed |#1, #2, #3, #5, #6, #7, #9|
 | T02 | Best promotion and final price (**core function**) | bestPromotion(), finalPrice() | Thư | Thy | yes | #8 |
-| T03 | Menu loop and program entry | showMenu(), main() | Thư | An | yes | #14 |
+| T03 | Menu loop and program entry | showMenu(), main() | Thư | An | yes | #15 |
 | T04 | String and number utilities | splitLine(), toInt(), toLower(), formatMoney() | An | Thư | yes |#10 |
 | T05 | Read products.csv and inventory.csv | loadProducts(), loadInventory() | Thy | An | yes | #11 |
 | T06 | Architecture doc | docs/architecture.md | Kha | An | not needed | #13 |
