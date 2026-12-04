@@ -1,10 +1,10 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="jzyZeoPtL9NdhOrGSd8z">
-    <mxGraphModel dx="603" dy="434" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="608" dy="408" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TD\n    Start([Start findProduct]) --&gt; CondBase{low &gt; high?}\n    CondBase -- Yes --&gt; RetNotFound[Return -1]\n    RetNotFound --&gt; End([End findProduct])\n    CondBase -- No --&gt; CalcMid[mid = low + (high - low) / 2]\n    CalcMid --&gt; CondEqual{products(mid).productId == productId?}\n    CondEqual -- Yes --&gt; RetFound[Return mid]\n    RetFound --&gt; End\n    CondEqual -- No --&gt; CondLess{productId &lt; products(mid).productId?}\n    CondLess -- Yes --&gt; CallLeft[Return findProduct low, mid - 1]\n    CondLess -- No --&gt; CallRight[Return findProduct mid + 1, high]\n    CallLeft --&gt; End\n    CallRight --&gt; End&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="DiaaXnUyOQFnlKZONPWc-1">
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TD\n    Start([Start findProduct]) --&gt; CondBase{low &gt; high?}\n    CondBase -- Yes --&gt; RetNotFound[Return -1]\n    RetNotFound --&gt; End([End findProduct])\n    CondBase -- No --&gt; CalcMid[mid = low + high / 2]\n    CalcMid --&gt; CondEqual{products(mid).productId == productId?}\n    CondEqual -- Yes --&gt; RetFound[Return mid]\n    RetFound --&gt; End\n    CondEqual -- No --&gt; CondLess{productId &lt; products(mid).productId?}\n    CondLess -- Yes --&gt; CallLeft[Return findProduct low, mid - 1]\n    CondLess -- No --&gt; CallRight[Return findProduct mid + 1, high]\n    CallLeft --&gt; End\n    CallRight --&gt; End&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="DiaaXnUyOQFnlKZONPWc-1">
           <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
             <mxGeometry as="geometry" />
           </mxCell>
@@ -29,12 +29,12 @@
             <mxGeometry height="45" width="171" x="212" y="1317" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="mid = low + (high - low) / 2" mermaidId="n:CalcMid" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="mid = low + (high - low) / 2" id="DiaaXnUyOQFnlKZONPWc-6">
+        <UserObject label="mid = low + (high - low) / 2" mermaidId="n:CalcMid" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="mid = low + high / 2" id="DiaaXnUyOQFnlKZONPWc-6">
           <mxCell parent="DiaaXnUyOQFnlKZONPWc-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
-            <mxGeometry height="67" width="152" x="302" y="446" as="geometry" />
+            <mxGeometry height="67" width="161" x="302" y="446" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="products(mid).productId == productId?" mermaidId="n:CondEqual" mermaidBaseStyle="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="products(mid).productId == productId?" id="DiaaXnUyOQFnlKZONPWc-7">
+        <UserObject label="products[mid].productId == productId?" mermaidId="n:CondEqual" mermaidBaseStyle="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="products(mid).productId == productId?" id="DiaaXnUyOQFnlKZONPWc-7">
           <mxCell parent="DiaaXnUyOQFnlKZONPWc-1" style="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="208" width="208" x="274" y="552" as="geometry" />
           </mxCell>
@@ -44,19 +44,19 @@
             <mxGeometry height="45" width="152" x="173" y="942" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="productId &lt; products(mid).productId?" mermaidId="n:CondLess" mermaidBaseStyle="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="productId &lt; products(mid).productId?" id="DiaaXnUyOQFnlKZONPWc-9">
+        <UserObject label="productId &amp;lt; products[mid].productId?" mermaidId="n:CondLess" mermaidBaseStyle="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="productId &lt; products(mid).productId?" id="DiaaXnUyOQFnlKZONPWc-9">
           <mxCell parent="DiaaXnUyOQFnlKZONPWc-1" style="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
-            <mxGeometry height="208" width="208" x="384" y="861" as="geometry" />
+            <mxGeometry height="208" width="223" x="369" y="861" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Return findProduct low, mid - 1" mermaidId="n:CallLeft" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Return findProduct low, mid - 1" id="DiaaXnUyOQFnlKZONPWc-10">
+        <UserObject label="Return findProduct(products, productId, low, mid - 1)" mermaidId="n:CallLeft" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Return findProduct low, mid - 1" id="DiaaXnUyOQFnlKZONPWc-10">
           <mxCell parent="DiaaXnUyOQFnlKZONPWc-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
-            <mxGeometry height="87" width="152" x="316" y="1170" as="geometry" />
+            <mxGeometry height="87" width="160" x="316" y="1170" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Return findProduct mid + 1, high" mermaidId="n:CallRight" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Return findProduct mid + 1, high" id="DiaaXnUyOQFnlKZONPWc-11">
+        <UserObject label="Return findProduct(products, productId, mid + 1, high)" mermaidId="n:CallRight" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Return findProduct mid + 1, high" id="DiaaXnUyOQFnlKZONPWc-11">
           <mxCell parent="DiaaXnUyOQFnlKZONPWc-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
-            <mxGeometry height="87" width="152" x="508" y="1170" as="geometry" />
+            <mxGeometry height="87" width="171" x="508" y="1170" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="" mermaidId="e:Start-&gt;CondBase#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="DiaaXnUyOQFnlKZONPWc-12">
