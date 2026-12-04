@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TD\n    Start([Start findProduct]) --&gt; CondBase{low &gt; high?}\n    CondBase -- Yes --&gt; RetNotFound[Return -1]\n    RetNotFound --&gt; End([End findProduct])\n    CondBase -- No --&gt; CalcMid[mid = low + high / 2]\n    CalcMid --&gt; CondEqual{products(mid).productId == productId?}\n    CondEqual -- Yes --&gt; RetFound[Return mid]\n    RetFound --&gt; End\n    CondEqual -- No --&gt; CondLess{productId &lt; products(mid).productId?}\n    CondLess -- Yes --&gt; CallLeft[Return findProduct low, mid - 1]\n    CondLess -- No --&gt; CallRight[Return findProduct mid + 1, high]\n    CallLeft --&gt; End\n    CallRight --&gt; End&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="DiaaXnUyOQFnlKZONPWc-1">
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TD\n    Start([Start findProduct]) --&gt; CondBase{low &gt; high?}\n    CondBase -- Yes --&gt; RetNotFound[Return -1]\n    RetNotFound --&gt; End([End findProduct])\n    CondBase -- No --&gt; CalcMid[mid = low + (high - low) / 2]\n    CalcMid --&gt; CondEqual{products(mid).productId == productId?}\n    CondEqual -- Yes --&gt; RetFound[Return mid]\n    RetFound --&gt; End\n    CondEqual -- No --&gt; CondLess{productId &lt; products(mid).productId?}\n    CondLess -- Yes --&gt; CallLeft[Return findProduct low, mid - 1]\n    CondLess -- No --&gt; CallRight[Return findProduct mid + 1, high]\n    CallLeft --&gt; End\n    CallRight --&gt; End&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="DiaaXnUyOQFnlKZONPWc-1">
           <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
             <mxGeometry as="geometry" />
           </mxCell>
@@ -29,7 +29,7 @@
             <mxGeometry height="45" width="171" x="212" y="1317" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="mid = low + high / 2" mermaidId="n:CalcMid" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="mid = low + high / 2" id="DiaaXnUyOQFnlKZONPWc-6">
+        <UserObject label="mid = low + (high - low) / 2" mermaidId="n:CalcMid" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="mid = low + (high - low) / 2" id="DiaaXnUyOQFnlKZONPWc-6">
           <mxCell parent="DiaaXnUyOQFnlKZONPWc-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="302" y="446" as="geometry" />
           </mxCell>

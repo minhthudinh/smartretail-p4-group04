@@ -24,7 +24,7 @@ sortProducts(products):
 findProduct(products, productId, low, high):
     if low > high:
         return -1                                   // not found
-    mid = (low + high) / 2
+    mid = low + (high - low) / 2
     if products[mid].productId == productId:
         return mid                                  // found
     if productId < products[mid].productId:
