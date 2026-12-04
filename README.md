@@ -69,7 +69,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T07 | Read promotions.csv (skip bad lines) | loadPromotions() | Kha | Thy | yes | #12 |
 | T08 | Key 1: search product | searchProduct() | Kha | Thư | yes | |
 | T09 | Keys 2, 3: inventory, promotion | getStock(), checkInventory(), stockStatus(), checkPromotion() | An | Kha | yes | |
-| T10 | Sort and recursive binary search | sortProducts(), findProduct() | Thy | Thư | yes |#15|
+| T10 | Sort and recursive binary search | sortProducts(), findProduct() | Thy | Thư | yes |#17|
 | T11 | Key 4: checkout | checkout(), confirm() | Kha | Thy | yes | |
 | T12 | Slides | docs/slides.pdf | An | Kha | not needed | |
 | T13 | Test cases TC01–TC07 | tests/test_cases.md, tests/expected/ | Thy | An | not needed | |
