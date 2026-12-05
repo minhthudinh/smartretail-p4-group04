@@ -69,7 +69,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T07 | Read promotions.csv (skip bad lines) | loadPromotions() | Kha | Thy | yes | #12 |
 | T08 | Key 1: search product | searchProduct() | Kha | Thư | yes | |
 | T09 | Keys 2, 3: inventory, promotion | getStock(), checkInventory(), stockStatus(), checkPromotion() | An | Kha | yes | |
-| T10 | Sort and recursive binary search | sortProducts(), findProduct() | Thy | Thư | yes | |
+| T10 | Sort and recursive binary search | sortProducts(), findProduct() | Thy | Thư | yes |#17|
 | T11 | Key 4: checkout | checkout(), confirm() | Kha | Thy | yes | |
 | T12 | Slides | docs/slides.pdf | An | Kha | not needed | |
 | T13 | Test cases TC01–TC07 | tests/test_cases.md, tests/expected/ | Thy | An | not needed | |
@@ -77,5 +77,6 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 ## AI usage
 - Claude (Thư): GitHub workflow, README structure, and help with the T02 and T03 code and flowcharts (tested and checked by Thư).
 - Claude (Thy): used to write and check the T05 code, flowcharts and pseudocode, and to help with Git. Thy drew the flowcharts in draw.io, tested the code and checked it against the flowcharts.
+- Gemini (Thy): used to draft T10 code, pseudocode, flowchart layout suggestions, and Git workflow instructions, then refined in draw.io and verified/tested by Thy.
 - Claude (Kha): used to understand the requirements of the brief, ask about C++ syntax, and draft docs/architecture.md (reviewed and verified by Kha).
 - Gemini (An): used to clarify C++17 constraints (avoiding stoi, handling \r and integer overflow), verify edge cases for splitLine/toInt/formatMoney, format Markdown pseudocode, and troubleshoot Git workflow.
