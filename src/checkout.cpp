@@ -6,16 +6,14 @@
 
 using namespace std;
 
-namespace {
-
-string trimCr(const string& s) {
+static string trimCr(const string& s) {
     if (!s.empty() && s.back() == '\r') {
         return s.substr(0, s.size() - 1);
     }
     return s;
 }
 
-string trimSpaces(const string& s) {
+static string trimSpaces(const string& s) {
     size_t start = 0;
     while (start < s.size() && isspace(static_cast<unsigned char>(s[start]))) {
         ++start;
@@ -27,7 +25,7 @@ string trimSpaces(const string& s) {
     return s.substr(start, end - start);
 }
 
-int resolveProductIndex(const vector<Product>& products, const string& productId) {
+static int resolveProductIndex(const vector<Product>& products, const string& productId) {
     if (products.empty()) {
         return -1;
     }
@@ -44,8 +42,8 @@ int resolveProductIndex(const vector<Product>& products, const string& productId
     return -1;
 }
 
-int findInventoryIndex(const vector<Inventory>& inventory, const string& storeId,
-                       const string& productId) {
+static int findInventoryIndex(const vector<Inventory>& inventory, const string& storeId,
+                              const string& productId) {
     for (size_t i = 0; i < inventory.size(); ++i) {
         if (inventory[i].storeId == storeId && inventory[i].productId == productId) {
             return static_cast<int>(i);
@@ -60,8 +58,6 @@ struct CartItem {
     int promoIdx;
     long long lineTotal;
 };
-
-}  // namespace
 
 bool confirm(const string& question) {
     string line;
@@ -129,7 +125,11 @@ void checkout(const vector<Product>& products, vector<Inventory>& inventory,
         }
 
         if (alreadyInCart + qty > currentStock) {
-            cout << "Rejected: only " << currentStock << " left in stock.\n";
+            int remainingAvailable = currentStock - alreadyInCart;
+            if (remainingAvailable < 0) {
+                remainingAvailable = 0;
+            }
+            cout << "Rejected: only " << remainingAvailable << " more available.\n";
             continue;
         }
 
