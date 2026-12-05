@@ -71,4 +71,7 @@ void searchProduct(const vector<Product>& products,
         cout << "Promotion: " << promotions[promoIdx].promoId << " - "
              << promotions[promoIdx].discountPercent << "% OFF\n";
     } else {
-        cout << "Promotion: None\
+            cout << "Promotion: None\n";
+    }
+    cout << "Final price: " << formatMoney(finalAmt) << " VND\n";
+}
