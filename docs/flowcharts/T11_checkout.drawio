@@ -1,421 +1,266 @@
-<mxfile host="app.diagrams.net" modified="2026-12-05T16:45:00.000Z" agent="SmartRetail" version="24.0.0" type="device">
-  <diagram id="T11_resolveProductIndex" name="1. resolveProductIndex">
-    <mxGraphModel dx="1200" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1050" background="#ffffff" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="r_start" value="Start: resolveProductIndex(products, productId)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="20" width="280" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="r_c_empty" value="1. products.empty()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="345" y="100" width="190" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="r_ret_empty" value="Return -1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="650" y="110" width="130" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="r_bin" value="2. idx = findProduct(products, productId, 0, size - 1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="275" y="205" width="330" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="r_c_bin" value="3. idx != -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="360" y="285" width="160" height="65" as="geometry" />
-        </mxCell>
-        <mxCell id="r_ret_bin" value="Return idx" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="650" y="292" width="130" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="r_init_i" value="4. i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="380" y="385" width="120" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="r_c_loop" value="5. i &lt; products.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="340" y="455" width="200" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="r_c_match" value="6. products[i].productId == productId?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="305" y="560" width="270" height="75" as="geometry" />
-        </mxCell>
-        <mxCell id="r_ret_found" value="Return static_cast&amp;lt;int&amp;gt;(i)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="635" y="572" width="190" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="r_inc_i" value="7. ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="385" y="670" width="110" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="r_ret_nf" value="8. Return -1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="375" y="750" width="130" height="50" as="geometry" />
-        </mxCell>
+<mxGraphModel dx="1350" dy="2900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="2950" background="#ffffff" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
 
-        <mxCell id="re1" edge="1" parent="1" source="r_start" target="r_c_empty"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re2" value="Yes" edge="1" parent="1" source="r_c_empty" target="r_ret_empty"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re3" value="No" edge="1" parent="1" source="r_c_empty" target="r_bin"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re4" edge="1" parent="1" source="r_bin" target="r_c_bin"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re5" value="Yes" edge="1" parent="1" source="r_c_bin" target="r_ret_bin"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re6" value="No" edge="1" parent="1" source="r_c_bin" target="r_init_i"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re7" edge="1" parent="1" source="r_init_i" target="r_c_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re8" value="Yes" edge="1" parent="1" source="r_c_loop" target="r_c_match"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re9" value="No" edge="1" parent="1" source="r_c_loop" target="r_ret_nf"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="490" /><mxPoint x="220" y="775" /></Array></mxGeometry></mxCell>
-        <mxCell id="re10" value="Yes" edge="1" parent="1" source="r_c_match" target="r_ret_found"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="re11" value="No" edge="1" parent="1" source="r_c_match" target="r_inc_i"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="595" y="597" /><mxPoint x="595" y="690" /></Array></mxGeometry></mxCell>
-        <mxCell id="re12" edge="1" parent="1" source="r_inc_i" target="r_c_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="160" y="690" /><mxPoint x="160" y="490" /></Array></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
+    <mxCell id="t_start" value="Start: checkout(products, inventory, promotions, storeId)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="295" y="20" width="320" height="50" as="geometry" />
+    </mxCell>
 
-  <diagram id="T11_findInventoryIndex" name="2. findInventoryIndex">
-    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="800" background="#ffffff" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="f_start" value="Start: findInventoryIndex(inventory, storeId, productId)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="275" y="20" width="320" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="f_init" value="1. i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="380" y="100" width="110" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="f_c_loop" value="2. i &lt; inventory.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="335" y="170" width="200" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="f_c_match" value="3. storeId match &amp;&amp;&#xa;productId match?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="330" y="275" width="210" height="75" as="geometry" />
-        </mxCell>
-        <mxCell id="f_ret_found" value="Return static_cast&amp;lt;int&amp;gt;(i)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="630" y="287" width="190" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="f_inc" value="4. ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="385" y="385" width="100" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="f_ret_nf" value="5. Return -1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="370" y="465" width="130" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_init" value="1. Initialize empty cart = []" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="330" y="95" width="250" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="fe1" edge="1" parent="1" source="f_start" target="f_init"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="fe2" edge="1" parent="1" source="f_init" target="f_c_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="fe3" value="Yes" edge="1" parent="1" source="f_c_loop" target="f_c_match"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="fe4" value="No" edge="1" parent="1" source="f_c_loop" target="f_ret_nf"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="205" /><mxPoint x="220" y="490" /></Array></mxGeometry></mxCell>
-        <mxCell id="fe5" value="Yes" edge="1" parent="1" source="f_c_match" target="f_ret_found"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="fe6" value="No" edge="1" parent="1" source="f_c_match" target="f_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="585" y="312" /><mxPoint x="585" y="405" /></Array></mxGeometry></mxCell>
-        <mxCell id="fe7" edge="1" parent="1" source="f_inc" target="f_c_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="160" y="405" /><mxPoint x="160" y="205" /></Array></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
+    <mxCell id="t_read_id" value="2. Print &quot;Product ID (Enter to finish): &quot;&#xa;Read line; productId = trimSpaces(trimCr(line))" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="285" y="165" width="340" height="55" as="geometry" />
+    </mxCell>
 
-  <diagram id="T11_confirm" name="3. confirm">
-    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="900" background="#ffffff" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="c_start" value="Start: confirm(question)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="340" y="20" width="200" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c_read" value="1. Print question + &quot;: &quot;&#xa;Read line via getline(cin, line)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="315" y="95" width="250" height="55" as="geometry" />
-        </mxCell>
-        <mxCell id="c_eof" value="2. EOF?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="380" y="175" width="120" height="60" as="geometry" />
-        </mxCell>
-        <mxCell id="c_ret_false_eof" value="Return false" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="630" y="180" width="130" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c_trim" value="3. line = trimSpaces(trimCr(line))" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="315" y="265" width="250" height="45" as="geometry" />
-        </mxCell>
-        <mxCell id="c_len1" value="4. line.size() == 1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="355" y="335" width="170" height="65" as="geometry" />
-        </mxCell>
-        <mxCell id="c_y" value="5. ch = tolower(line[0]);&#xa;ch == 'y'?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="350" y="430" width="180" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="c_ret_true" value="Return true" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="630" y="440" width="130" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c_n" value="6. ch == 'n'?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="370" y="530" width="140" height="65" as="geometry" />
-        </mxCell>
-        <mxCell id="c_ret_false_n" value="Return false" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="630" y="537" width="130" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c_retry" value="7. Print &quot;Please enter y or n.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="320" y="625" width="240" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_eof_id" value="3. EOF on Product ID?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="360" y="245" width="190" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="ce1" edge="1" parent="1" source="c_start" target="c_read"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce2" edge="1" parent="1" source="c_read" target="c_eof"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce3" value="Yes" edge="1" parent="1" source="c_eof" target="c_ret_false_eof"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce4" value="No" edge="1" parent="1" source="c_eof" target="c_trim"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce5" edge="1" parent="1" source="c_trim" target="c_len1"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce6" value="Yes" edge="1" parent="1" source="c_len1" target="c_y"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce7" value="No" edge="1" parent="1" source="c_len1" target="c_retry"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="367" /><mxPoint x="240" y="647" /></Array></mxGeometry></mxCell>
-        <mxCell id="ce8" value="Yes" edge="1" parent="1" source="c_y" target="c_ret_true"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce9" value="No" edge="1" parent="1" source="c_y" target="c_n"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce10" value="Yes" edge="1" parent="1" source="c_n" target="c_ret_false_n"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="ce11" value="No" edge="1" parent="1" source="c_n" target="c_retry"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="280" y="562" /><mxPoint x="280" y="647" /></Array></mxGeometry></mxCell>
-        <mxCell id="ce12" edge="1" parent="1" source="c_retry" target="c_read"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="170" y="647" /><mxPoint x="170" y="122" /></Array></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
+    <mxCell id="t_ret_eof1" value="Print &quot;\n&quot; &amp; Return" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+      <mxGeometry x="660" y="252" width="150" height="50" as="geometry" />
+    </mxCell>
 
-  <diagram id="T11_checkout" name="4. checkout">
-    <mxGraphModel dx="1350" dy="2900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="2950" background="#ffffff" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
+    <mxCell id="t_empty_id" value="4. productId.empty()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="355" y="335" width="200" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_start" value="Start: checkout(products, inventory, promotions, storeId)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="295" y="20" width="320" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_find_p" value="5. pIdx = resolveProductIndex(products, productId)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="285" y="425" width="340" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_init" value="1. Initialize empty cart = []" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="330" y="95" width="250" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_c_prod" value="6. pIdx == -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="375" y="495" width="160" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_read_id" value="2. Print &quot;Product ID (Enter to finish): &quot;&#xa;Read line; productId = trimSpaces(trimCr(line))" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="285" y="165" width="340" height="55" as="geometry" />
-        </mxCell>
+    <mxCell id="t_err_prod" value="Print &quot;Product '&lt;id&gt;' not found.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="502" width="240" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_eof_id" value="3. EOF on Product ID?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="360" y="245" width="190" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_read_qty" value="7. Print &quot;Quantity: &quot;; Read line&#xa;qtyStr = trimSpaces(trimCr(line))" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="295" y="590" width="320" height="55" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_ret_eof1" value="Print &quot;\n&quot; &amp; Return" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="660" y="252" width="150" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_eof_qty" value="8. EOF on Quantity?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="360" y="670" width="190" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_empty_id" value="4. productId.empty()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="355" y="335" width="200" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_ret_eof2" value="Print &quot;\n&quot; &amp; Return" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+      <mxGeometry x="660" y="677" width="150" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_find_p" value="5. pIdx = resolveProductIndex(products, productId)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="285" y="425" width="340" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_c_qty" value="9. !toInt(qtyStr, qty) || qty &lt;= 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="325" y="760" width="260" height="70" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_c_prod" value="6. pIdx == -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="375" y="495" width="160" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_err_qty" value="Print &quot;Rejected: invalid quantity.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="770" width="240" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_err_prod" value="Print &quot;Product '&lt;id&gt;' not found.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="502" width="240" height="50" as="geometry" />
-        </mxCell>
+    <!-- Step 10 split into loop & condition diamonds -->
+    <mxCell id="t_10_init" value="10a. currentStock = getStock(...)&#xa;alreadyInCart = 0; existingCartPos = -1; i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="275" y="855" width="360" height="55" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_read_qty" value="7. Print &quot;Quantity: &quot;; Read line&#xa;qtyStr = trimSpaces(trimCr(line))" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="295" y="590" width="320" height="55" as="geometry" />
-        </mxCell>
+    <mxCell id="t_10_loop" value="10b. i &lt; cart.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="355" y="935" width="200" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_eof_qty" value="8. EOF on Quantity?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="360" y="670" width="190" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_10_match" value="10c. cart[i].productIdx == pIdx?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="315" y="1025" width="280" height="70" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_ret_eof2" value="Print &quot;\n&quot; &amp; Return" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="660" y="677" width="150" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_10_acc" value="10d. alreadyInCart += cart[i].quantity;&#xa;existingCartPos = i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="1032" width="260" height="55" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_c_qty" value="9. !toInt(qtyStr, qty) || qty &lt;= 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="325" y="760" width="260" height="70" as="geometry" />
-        </mxCell>
+    <mxCell id="t_10_inc" value="10e. ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="400" y="1125" width="110" height="40" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_err_qty" value="Print &quot;Rejected: invalid quantity.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="770" width="240" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_c_stock" value="11. alreadyInCart + qty &gt; currentStock?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="315" y="1195" width="280" height="70" as="geometry" />
+    </mxCell>
 
-        <!-- Step 10 split into loop & condition diamonds -->
-        <mxCell id="t_10_init" value="10a. currentStock = getStock(...)&#xa;alreadyInCart = 0; existingCartPos = -1; i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="275" y="855" width="360" height="55" as="geometry" />
-        </mxCell>
+    <mxCell id="t_err_stock" value="Print &quot;Rejected: only &lt;remaining&gt; more available.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="1205" width="290" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_10_loop" value="10b. i &lt; cart.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="355" y="935" width="200" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_calc_line" value="12. totalQty = alreadyInCart + qty&#xa;promoIdx = bestPromotion(...); lineTotal = finalPrice(...)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="275" y="1295" width="360" height="55" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_10_match" value="10c. cart[i].productIdx == pIdx?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="315" y="1025" width="280" height="70" as="geometry" />
-        </mxCell>
+    <mxCell id="t_c_exist" value="13. existingCartPos != -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="345" y="1375" width="220" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_10_acc" value="10d. alreadyInCart += cart[i].quantity;&#xa;existingCartPos = i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="1032" width="260" height="55" as="geometry" />
-        </mxCell>
+    <mxCell id="t_upd_cart" value="Update cart[existingCartPos]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="1382" width="220" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_10_inc" value="10e. ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="400" y="1125" width="110" height="40" as="geometry" />
-        </mxCell>
+    <mxCell id="t_push_cart" value="Append new CartItem to cart" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="325" y="1465" width="260" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_c_stock" value="11. alreadyInCart + qty &gt; currentStock?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="315" y="1195" width="280" height="70" as="geometry" />
-        </mxCell>
+    <mxCell id="t_c_empty" value="14. cart.empty()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="365" y="1540" width="180" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_err_stock" value="Print &quot;Rejected: only &lt;remaining&gt; more available.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="1205" width="290" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_out_empty" value="Print &quot;Cart is empty.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="1547" width="190" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_calc_line" value="12. totalQty = alreadyInCart + qty&#xa;promoIdx = bestPromotion(...); lineTotal = finalPrice(...)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="275" y="1295" width="360" height="55" as="geometry" />
-        </mxCell>
+    <!-- Step 15 split into loop & promo diamonds -->
+    <mxCell id="t_15_init" value="15a. grandTotal = 0; Print &quot;CART&quot;; i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="295" y="1635" width="320" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_c_exist" value="13. existingCartPos != -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="345" y="1375" width="220" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_15_loop" value="15b. i &lt; cart.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="355" y="1705" width="200" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_upd_cart" value="Update cart[existingCartPos]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="1382" width="220" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_15_line" value="15c. Print item line &amp; formatMoney(lineTotal)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="290" y="1795" width="330" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_push_cart" value="Append new CartItem to cart" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="325" y="1465" width="260" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_15_promo" value="15d. cart[i].promoIdx != -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="330" y="1865" width="250" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_c_empty" value="14. cart.empty()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="365" y="1540" width="180" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_15_pout" value="15e. Print promo tag &amp; discount %" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="1872" width="240" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_out_empty" value="Print &quot;Cart is empty.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="1547" width="190" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_15_inc" value="15f. grandTotal += lineTotal; ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="320" y="1960" width="270" height="45" as="geometry" />
+    </mxCell>
 
-        <!-- Step 15 split into loop & promo diamonds -->
-        <mxCell id="t_15_init" value="15a. grandTotal = 0; Print &quot;CART&quot;; i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="295" y="1635" width="320" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_15_tot" value="15g. Print TOTAL &amp; accepted payment methods" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="285" y="2030" width="340" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_15_loop" value="15b. i &lt; cart.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="355" y="1705" width="200" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_c_conf" value="16. confirm(&quot;Confirm sale and deduct stock? (y/n)&quot;)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="285" y="2105" width="340" height="75" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_15_line" value="15c. Print item line &amp; formatMoney(lineTotal)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="290" y="1795" width="330" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_cancel" value="Print &quot;Checkout cancelled. Stock unchanged.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="2117" width="280" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_15_promo" value="15d. cart[i].promoIdx != -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="330" y="1865" width="250" height="65" as="geometry" />
-        </mxCell>
+    <!-- Step 17 split into loop & invIdx/stock diamonds -->
+    <mxCell id="t_17_init" value="17a. i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="400" y="2205" width="110" height="40" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_15_pout" value="15e. Print promo tag &amp; discount %" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="1872" width="240" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_loop" value="17b. i &lt; cart.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="355" y="2270" width="200" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_15_inc" value="15f. grandTotal += lineTotal; ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="320" y="1960" width="270" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_find" value="17c. invIdx = findInventoryIndex(inventory, storeId, prodId)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="275" y="2360" width="360" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_15_tot" value="15g. Print TOTAL &amp; accepted payment methods" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="285" y="2030" width="340" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_c_inv" value="17d. invIdx != -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="365" y="2430" width="180" height="65" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_c_conf" value="16. confirm(&quot;Confirm sale and deduct stock? (y/n)&quot;)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="285" y="2105" width="340" height="75" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_sub" value="17e. inventory[invIdx].stock -= cart[i].quantity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="285" y="2520" width="340" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_cancel" value="Print &quot;Checkout cancelled. Stock unchanged.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="2117" width="280" height="50" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_c_neg" value="17f. stock &lt; 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="380" y="2590" width="150" height="60" as="geometry" />
+    </mxCell>
 
-        <!-- Step 17 split into loop & invIdx/stock diamonds -->
-        <mxCell id="t_17_init" value="17a. i = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="400" y="2205" width="110" height="40" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_clamp" value="17g. inventory[invIdx].stock = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="660" y="2595" width="240" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_17_loop" value="17b. i &lt; cart.size()?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="355" y="2270" width="200" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_inc" value="17h. ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="400" y="2680" width="110" height="40" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_17_find" value="17c. invIdx = findInventoryIndex(inventory, storeId, prodId)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="275" y="2360" width="360" height="45" as="geometry" />
-        </mxCell>
+    <mxCell id="t_17_sum" value="17i. Print &quot;Stock deducted for &lt;N&gt; lines.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="295" y="2745" width="320" height="45" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_17_c_inv" value="17d. invIdx != -1?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="365" y="2430" width="180" height="65" as="geometry" />
-        </mxCell>
+    <mxCell id="t_end" value="18. End / Return" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="385" y="2820" width="140" height="50" as="geometry" />
+    </mxCell>
 
-        <mxCell id="t_17_sub" value="17e. inventory[invIdx].stock -= cart[i].quantity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="285" y="2520" width="340" height="45" as="geometry" />
-        </mxCell>
+    <!-- Main & loop edges -->
+    <mxCell id="te1" edge="1" parent="1" source="t_start" target="t_init"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te2" edge="1" parent="1" source="t_init" target="t_read_id"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te3" edge="1" parent="1" source="t_read_id" target="t_eof_id"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te4" value="Yes" edge="1" parent="1" source="t_eof_id" target="t_ret_eof1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te5" value="No" edge="1" parent="1" source="t_eof_id" target="t_empty_id"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te6" value="Yes" edge="1" parent="1" source="t_empty_id" target="t_c_empty"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="210" y="367" /><mxPoint x="210" y="1572" /></Array></mxGeometry></mxCell>
+    <mxCell id="te7" value="No" edge="1" parent="1" source="t_empty_id" target="t_find_p"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te8" edge="1" parent="1" source="t_find_p" target="t_c_prod"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te9" value="Yes" edge="1" parent="1" source="t_c_prod" target="t_err_prod"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te10" value="No" edge="1" parent="1" source="t_c_prod" target="t_read_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te11" edge="1" parent="1" source="t_err_prod" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="990" y="527" /><mxPoint x="990" y="192" /></Array></mxGeometry></mxCell>
+    <mxCell id="te12" edge="1" parent="1" source="t_read_qty" target="t_eof_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te13" value="Yes" edge="1" parent="1" source="t_eof_qty" target="t_ret_eof2"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te14" value="No" edge="1" parent="1" source="t_eof_qty" target="t_c_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te15" value="Yes" edge="1" parent="1" source="t_c_qty" target="t_err_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te16" value="No" edge="1" parent="1" source="t_c_qty" target="t_10_init"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te17" edge="1" parent="1" source="t_err_qty" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1020" y="795" /><mxPoint x="1020" y="192" /></Array></mxGeometry></mxCell>
 
-        <mxCell id="t_17_c_neg" value="17f. stock &lt; 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="380" y="2590" width="150" height="60" as="geometry" />
-        </mxCell>
+    <!-- Step 10 edges -->
+    <mxCell id="te18" edge="1" parent="1" source="t_10_init" target="t_10_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te19" value="Yes" edge="1" parent="1" source="t_10_loop" target="t_10_match"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te20" value="No" edge="1" parent="1" source="t_10_loop" target="t_c_stock"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="967" /><mxPoint x="240" y="1230" /></Array></mxGeometry></mxCell>
+    <mxCell id="te21" value="Yes" edge="1" parent="1" source="t_10_match" target="t_10_acc"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te22" value="No" edge="1" parent="1" source="t_10_match" target="t_10_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="1060" /><mxPoint x="615" y="1145" /></Array></mxGeometry></mxCell>
+    <mxCell id="te23" edge="1" parent="1" source="t_10_acc" target="t_10_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="790" y="1145" /></Array></mxGeometry></mxCell>
+    <mxCell id="te24" edge="1" parent="1" source="t_10_inc" target="t_10_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="180" y="1145" /><mxPoint x="180" y="967" /></Array></mxGeometry></mxCell>
 
-        <mxCell id="t_17_clamp" value="17g. inventory[invIdx].stock = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="660" y="2595" width="240" height="50" as="geometry" />
-        </mxCell>
+    <!-- Step 11-14 edges -->
+    <mxCell id="te25" value="Yes" edge="1" parent="1" source="t_c_stock" target="t_err_stock"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te26" value="No" edge="1" parent="1" source="t_c_stock" target="t_calc_line"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te27" edge="1" parent="1" source="t_err_stock" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1050" y="1230" /><mxPoint x="1050" y="192" /></Array></mxGeometry></mxCell>
+    <mxCell id="te28" edge="1" parent="1" source="t_calc_line" target="t_c_exist"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te29" value="Yes" edge="1" parent="1" source="t_c_exist" target="t_upd_cart"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te30" value="No" edge="1" parent="1" source="t_c_exist" target="t_push_cart"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te31" edge="1" parent="1" source="t_upd_cart" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1080" y="1407" /><mxPoint x="1080" y="192" /></Array></mxGeometry></mxCell>
+    <mxCell id="te32" edge="1" parent="1" source="t_push_cart" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="140" y="1487" /><mxPoint x="140" y="192" /></Array></mxGeometry></mxCell>
+    <mxCell id="te33" value="Yes" edge="1" parent="1" source="t_c_empty" target="t_out_empty"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te34" value="No" edge="1" parent="1" source="t_c_empty" target="t_15_init"><mxGeometry relative="1" as="geometry" /></mxCell>
 
-        <mxCell id="t_17_inc" value="17h. ++i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="400" y="2680" width="110" height="40" as="geometry" />
-        </mxCell>
+    <!-- Step 15 edges -->
+    <mxCell id="te35" edge="1" parent="1" source="t_15_init" target="t_15_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te36" value="Yes" edge="1" parent="1" source="t_15_loop" target="t_15_line"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te37" value="No" edge="1" parent="1" source="t_15_loop" target="t_15_tot"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="1737" /><mxPoint x="240" y="2055" /></Array></mxGeometry></mxCell>
+    <mxCell id="te38" edge="1" parent="1" source="t_15_line" target="t_15_promo"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te39" value="Yes" edge="1" parent="1" source="t_15_promo" target="t_15_pout"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te40" value="No" edge="1" parent="1" source="t_15_promo" target="t_15_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="1897" /><mxPoint x="615" y="1982" /></Array></mxGeometry></mxCell>
+    <mxCell id="te41" edge="1" parent="1" source="t_15_pout" target="t_15_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="780" y="1982" /></Array></mxGeometry></mxCell>
+    <mxCell id="te42" edge="1" parent="1" source="t_15_inc" target="t_15_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="180" y="1982" /><mxPoint x="180" y="1737" /></Array></mxGeometry></mxCell>
+    <mxCell id="te43" edge="1" parent="1" source="t_15_tot" target="t_c_conf"><mxGeometry relative="1" as="geometry" /></mxCell>
 
-        <mxCell id="t_17_sum" value="17i. Print &quot;Stock deducted for &lt;N&gt; lines.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="295" y="2745" width="320" height="45" as="geometry" />
-        </mxCell>
+    <!-- Step 16 & 17 edges -->
+    <mxCell id="te44" value="No" edge="1" parent="1" source="t_c_conf" target="t_cancel"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te45" value="Yes" edge="1" parent="1" source="t_c_conf" target="t_17_init"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te46" edge="1" parent="1" source="t_17_init" target="t_17_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te47" value="Yes" edge="1" parent="1" source="t_17_loop" target="t_17_find"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te48" value="No" edge="1" parent="1" source="t_17_loop" target="t_17_sum"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="2302" /><mxPoint x="240" y="2767" /></Array></mxGeometry></mxCell>
+    <mxCell id="te49" edge="1" parent="1" source="t_17_find" target="t_17_c_inv"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te50" value="Yes" edge="1" parent="1" source="t_17_c_inv" target="t_17_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te51" value="No" edge="1" parent="1" source="t_17_c_inv" target="t_17_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="2462" /><mxPoint x="615" y="2700" /></Array></mxGeometry></mxCell>
+    <mxCell id="te52" edge="1" parent="1" source="t_17_sub" target="t_17_c_neg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te53" value="Yes" edge="1" parent="1" source="t_17_c_neg" target="t_17_clamp"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="te54" value="No" edge="1" parent="1" source="t_17_c_neg" target="t_17_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="2620" /><mxPoint x="615" y="2700" /></Array></mxGeometry></mxCell>
+    <mxCell id="te55" edge="1" parent="1" source="t_17_clamp" target="t_17_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="780" y="2700" /></Array></mxGeometry></mxCell>
+    <mxCell id="te56" edge="1" parent="1" source="t_17_inc" target="t_17_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="180" y="2700" /><mxPoint x="180" y="2302" /></Array></mxGeometry></mxCell>
+    <mxCell id="te57" edge="1" parent="1" source="t_17_sum" target="t_end"><mxGeometry relative="1" as="geometry" /></mxCell>
 
-        <mxCell id="t_end" value="18. End / Return" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="385" y="2820" width="140" height="50" as="geometry" />
-        </mxCell>
-
-        <!-- Main & loop edges -->
-        <mxCell id="te1" edge="1" parent="1" source="t_start" target="t_init"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te2" edge="1" parent="1" source="t_init" target="t_read_id"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te3" edge="1" parent="1" source="t_read_id" target="t_eof_id"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te4" value="Yes" edge="1" parent="1" source="t_eof_id" target="t_ret_eof1"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te5" value="No" edge="1" parent="1" source="t_eof_id" target="t_empty_id"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te6" value="Yes" edge="1" parent="1" source="t_empty_id" target="t_c_empty"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="210" y="367" /><mxPoint x="210" y="1572" /></Array></mxGeometry></mxCell>
-        <mxCell id="te7" value="No" edge="1" parent="1" source="t_empty_id" target="t_find_p"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te8" edge="1" parent="1" source="t_find_p" target="t_c_prod"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te9" value="Yes" edge="1" parent="1" source="t_c_prod" target="t_err_prod"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te10" value="No" edge="1" parent="1" source="t_c_prod" target="t_read_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te11" edge="1" parent="1" source="t_err_prod" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="990" y="527" /><mxPoint x="990" y="192" /></Array></mxGeometry></mxCell>
-        <mxCell id="te12" edge="1" parent="1" source="t_read_qty" target="t_eof_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te13" value="Yes" edge="1" parent="1" source="t_eof_qty" target="t_ret_eof2"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te14" value="No" edge="1" parent="1" source="t_eof_qty" target="t_c_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te15" value="Yes" edge="1" parent="1" source="t_c_qty" target="t_err_qty"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te16" value="No" edge="1" parent="1" source="t_c_qty" target="t_10_init"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te17" edge="1" parent="1" source="t_err_qty" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1020" y="795" /><mxPoint x="1020" y="192" /></Array></mxGeometry></mxCell>
-
-        <!-- Step 10 edges -->
-        <mxCell id="te18" edge="1" parent="1" source="t_10_init" target="t_10_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te19" value="Yes" edge="1" parent="1" source="t_10_loop" target="t_10_match"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te20" value="No" edge="1" parent="1" source="t_10_loop" target="t_c_stock"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="967" /><mxPoint x="240" y="1230" /></Array></mxGeometry></mxCell>
-        <mxCell id="te21" value="Yes" edge="1" parent="1" source="t_10_match" target="t_10_acc"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te22" value="No" edge="1" parent="1" source="t_10_match" target="t_10_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="1060" /><mxPoint x="615" y="1145" /></Array></mxGeometry></mxCell>
-        <mxCell id="te23" edge="1" parent="1" source="t_10_acc" target="t_10_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="790" y="1145" /></Array></mxGeometry></mxCell>
-        <mxCell id="te24" edge="1" parent="1" source="t_10_inc" target="t_10_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="180" y="1145" /><mxPoint x="180" y="967" /></Array></mxGeometry></mxCell>
-
-        <!-- Step 11-14 edges -->
-        <mxCell id="te25" value="Yes" edge="1" parent="1" source="t_c_stock" target="t_err_stock"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te26" value="No" edge="1" parent="1" source="t_c_stock" target="t_calc_line"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te27" edge="1" parent="1" source="t_err_stock" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1050" y="1230" /><mxPoint x="1050" y="192" /></Array></mxGeometry></mxCell>
-        <mxCell id="te28" edge="1" parent="1" source="t_calc_line" target="t_c_exist"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te29" value="Yes" edge="1" parent="1" source="t_c_exist" target="t_upd_cart"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te30" value="No" edge="1" parent="1" source="t_c_exist" target="t_push_cart"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te31" edge="1" parent="1" source="t_upd_cart" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1080" y="1407" /><mxPoint x="1080" y="192" /></Array></mxGeometry></mxCell>
-        <mxCell id="te32" edge="1" parent="1" source="t_push_cart" target="t_read_id"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="140" y="1487" /><mxPoint x="140" y="192" /></Array></mxGeometry></mxCell>
-        <mxCell id="te33" value="Yes" edge="1" parent="1" source="t_c_empty" target="t_out_empty"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te34" value="No" edge="1" parent="1" source="t_c_empty" target="t_15_init"><mxGeometry relative="1" as="geometry" /></mxCell>
-
-        <!-- Step 15 edges -->
-        <mxCell id="te35" edge="1" parent="1" source="t_15_init" target="t_15_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te36" value="Yes" edge="1" parent="1" source="t_15_loop" target="t_15_line"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te37" value="No" edge="1" parent="1" source="t_15_loop" target="t_15_tot"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="1737" /><mxPoint x="240" y="2055" /></Array></mxGeometry></mxCell>
-        <mxCell id="te38" edge="1" parent="1" source="t_15_line" target="t_15_promo"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te39" value="Yes" edge="1" parent="1" source="t_15_promo" target="t_15_pout"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te40" value="No" edge="1" parent="1" source="t_15_promo" target="t_15_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="1897" /><mxPoint x="615" y="1982" /></Array></mxGeometry></mxCell>
-        <mxCell id="te41" edge="1" parent="1" source="t_15_pout" target="t_15_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="780" y="1982" /></Array></mxGeometry></mxCell>
-        <mxCell id="te42" edge="1" parent="1" source="t_15_inc" target="t_15_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="180" y="1982" /><mxPoint x="180" y="1737" /></Array></mxGeometry></mxCell>
-        <mxCell id="te43" edge="1" parent="1" source="t_15_tot" target="t_c_conf"><mxGeometry relative="1" as="geometry" /></mxCell>
-
-        <!-- Step 16 & 17 edges -->
-        <mxCell id="te44" value="No" edge="1" parent="1" source="t_c_conf" target="t_cancel"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te45" value="Yes" edge="1" parent="1" source="t_c_conf" target="t_17_init"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te46" edge="1" parent="1" source="t_17_init" target="t_17_loop"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te47" value="Yes" edge="1" parent="1" source="t_17_loop" target="t_17_find"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te48" value="No" edge="1" parent="1" source="t_17_loop" target="t_17_sum"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="2302" /><mxPoint x="240" y="2767" /></Array></mxGeometry></mxCell>
-        <mxCell id="te49" edge="1" parent="1" source="t_17_find" target="t_17_c_inv"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te50" value="Yes" edge="1" parent="1" source="t_17_c_inv" target="t_17_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te51" value="No" edge="1" parent="1" source="t_17_c_inv" target="t_17_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="2462" /><mxPoint x="615" y="2700" /></Array></mxGeometry></mxCell>
-        <mxCell id="te52" edge="1" parent="1" source="t_17_sub" target="t_17_c_neg"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te53" value="Yes" edge="1" parent="1" source="t_17_c_neg" target="t_17_clamp"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="te54" value="No" edge="1" parent="1" source="t_17_c_neg" target="t_17_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="615" y="2620" /><mxPoint x="615" y="2700" /></Array></mxGeometry></mxCell>
-        <mxCell id="te55" edge="1" parent="1" source="t_17_clamp" target="t_17_inc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="780" y="2700" /></Array></mxGeometry></mxCell>
-        <mxCell id="te56" edge="1" parent="1" source="t_17_inc" target="t_17_loop"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="180" y="2700" /><mxPoint x="180" y="2302" /></Array></mxGeometry></mxCell>
-        <mxCell id="te57" edge="1" parent="1" source="t_17_sum" target="t_end"><mxGeometry relative="1" as="geometry" /></mxCell>
-
-        <!-- Clean non-overlapping exit rails to End -->
-        <mxCell id="te58" edge="1" parent="1" source="t_cancel" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1110" y="2142" /><mxPoint x="1110" y="2845" /></Array></mxGeometry></mxCell>
-        <mxCell id="te59" edge="1" parent="1" source="t_out_empty" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1140" y="1572" /><mxPoint x="1140" y="2845" /></Array></mxGeometry></mxCell>
-        <mxCell id="te60" edge="1" parent="1" source="t_ret_eof2" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1170" y="702" /><mxPoint x="1170" y="2845" /></Array></mxGeometry></mxCell>
-        <mxCell id="te61" edge="1" parent="1" source="t_ret_eof1" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1200" y="277" /><mxPoint x="1200" y="2845" /></Array></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
+    <!-- Clean non-overlapping exit rails to End -->
+    <mxCell id="te58" edge="1" parent="1" source="t_cancel" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1110" y="2142" /><mxPoint x="1110" y="2845" /></Array></mxGeometry></mxCell>
+    <mxCell id="te59" edge="1" parent="1" source="t_out_empty" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1140" y="1572" /><mxPoint x="1140" y="2845" /></Array></mxGeometry></mxCell>
+    <mxCell id="te60" edge="1" parent="1" source="t_ret_eof2" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1170" y="702" /><mxPoint x="1170" y="2845" /></Array></mxGeometry></mxCell>
+    <mxCell id="te61" edge="1" parent="1" source="t_ret_eof1" target="t_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1200" y="277" /><mxPoint x="1200" y="2845" /></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
