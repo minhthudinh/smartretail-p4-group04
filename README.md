@@ -45,7 +45,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 ```
 
 ## Assumptions
-- product_id is unique.
+- A line with a duplicate product_id, or a duplicate store_id + product_id pair, is skipped (the first line is kept). A rating must be from 0 to 5.
 - The first line of each CSV file is a header.
 - If a product has no stock line for the store, its stock is 0.
 - Stock is only deducted in memory, the CSV files are not changed.
@@ -76,7 +76,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 
 ## AI usage
 - Claude (Thư): GitHub workflow, README structure, and help with the T02 and T03 code and flowcharts (tested and checked by Thư).
-- Claude (Thy): used to write and check the T05 code, flowcharts and pseudocode, and to help with Git. Thy drew the flowcharts in draw.io, tested the code and checked it against the flowcharts.
+- Claude (Thy): used to write and check the T05 code, flowcharts and pseudocode (including the issue #16 fix), and to help with Git. Thy inserted the flowcharts into draw.io, adjusted and checked them against the code, exported the PNGs and tested the code.
 - Gemini (Thy): used to draft T10 code, pseudocode, flowchart layout suggestions, and Git workflow instructions, then refined in draw.io and verified/tested by Thy.
 - Claude (Kha): used to understand the requirements of the brief, ask about C++ syntax, and draft docs/architecture.md (reviewed and verified by Kha).
 - Gemini (An): used to clarify C++17 constraints (avoiding stoi, handling \r and integer overflow), verify edge cases for T04 utilities and T09 inventory/promotion checks, format Markdown pseudocode and flowcharts, and troubleshoot Git workflow.

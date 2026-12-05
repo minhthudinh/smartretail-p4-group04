@@ -97,12 +97,23 @@ bool loadProducts(const string& folder, vector<Product>& products) {
         }
 
         double rating = 0;
-        if (!toRating(cols[5], rating)) {                      // step 11
+        if (!toRating(cols[5], rating) || rating > 5) {        // step 11
             warn("products.csv", lineNumber, "invalid rating");
             continue;
         }
+bool duplicate = false;                                // step 12
+for (size_t i = 0; i < products.size(); i++) {
+    if (products[i].productId == cols[0]) {
+        duplicate = true;
+    }
+}
+if (duplicate) {
+    warn("products.csv", lineNumber, "duplicate product_id " + cols[0]);
+    continue;
+}
 
-        Product product;                                       // step 12
+
+        Product product;                                       // step 13
         product.productId = cols[0];
         product.name = cols[1];
         product.category = cols[2];
@@ -151,8 +162,18 @@ bool loadInventory(const string& folder, vector<Inventory>& inventory) {
             warn("inventory.csv", lineNumber, "invalid stock");
             continue;
         }
+bool duplicate = false;                                // step 11
+for (size_t i = 0; i < inventory.size(); i++) {
+    if (inventory[i].storeId == cols[0] && inventory[i].productId == cols[1]) {
+        duplicate = true;
+    }
+}
+if (duplicate) {
+    warn("inventory.csv", lineNumber, "duplicate " + cols[0] + "," + cols[1]);
+    continue;
+}
 
-        Inventory item;                                        // step 11
+        Inventory item;                                        // step 12
         item.storeId = cols[0];
         item.productId = cols[1];
         item.stock = stock;

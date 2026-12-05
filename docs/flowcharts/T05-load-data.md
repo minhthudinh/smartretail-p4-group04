@@ -12,7 +12,8 @@ Rules for both loaders:
 - Numbers are read with `toInt` only (no `stoi`, no `stod`).
 - The function returns `false` only when the file cannot be opened. It returns `true` even if 0 lines are valid.
 - Extra rule added in T05 (not in the brief): a line with an empty `product_id` (products) or an empty `store_id` / `product_id` (inventory) is skipped.
-
+- Extra rule (issue #16): a rating must be from 0 to 5. A rating above 5 is invalid.
+- Extra rule (issue #16): a line with a duplicate product_id (products) or a duplicate store_id + product_id pair (inventory) is skipped. The first line is kept.
 ---
 
 ## 1. toRating(text, value)
@@ -123,12 +124,17 @@ FUNCTION loadProducts(folder, products)
             CONTINUE
         END IF
 
-        IF toRating(cols[5], rating) fails THEN                    // step 11
+        IF toRating(cols[5], rating) fails OR rating > 5 THEN      // step 11
             WARN (lineNumber, "invalid rating")
             CONTINUE
         END IF
 
-        CREATE a Product from cols[0..3], price, rating            // step 12
+        IF a product with the same product_id is already in products THEN   // step 12
+            WARN (lineNumber, "duplicate product_id <id>")
+            CONTINUE
+        END IF
+
+        CREATE a Product from cols[0..3], price, rating            // step 13
         ADD it to the end of products
     END WHILE
 
@@ -184,7 +190,12 @@ FUNCTION loadInventory(folder, inventory)
             CONTINUE
         END IF
 
-        CREATE an Inventory item from cols[0], cols[1], stock      // step 11
+        IF an item with the same store_id AND product_id is already in inventory THEN   // step 11
+            WARN (lineNumber, "duplicate <store_id>,<product_id>")
+            CONTINUE
+        END IF
+
+        CREATE an Inventory item from cols[0], cols[1], stock      // step 12
         ADD it to the end of inventory
     END WHILE
 
