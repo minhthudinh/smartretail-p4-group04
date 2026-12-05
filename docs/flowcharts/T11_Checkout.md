@@ -1,7 +1,7 @@
 # Task T11 - Checkout Calculator & Confirm Pseudocode
 
 ## Flowchart
-![T11 Checkout Flowchart](T11-Checkout.drawio.png)
+![T11 Checkout Flowchart](T11_Checkout.drawio.png)
 
 ## 1. `resolveProductIndex(products, productId)`
 1. If `products` is empty, return `-1`.
