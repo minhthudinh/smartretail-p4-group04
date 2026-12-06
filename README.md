@@ -72,7 +72,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T10 | Sort and recursive binary search | sortProducts(), findProduct() | Thy | Thư | yes |#17|
 | T11 | Key 4: checkout | checkout(), confirm() | Kha | Thy | yes |#20 |
 | T12 | Slides | docs/slides.pdf | An | Kha | not needed | |
-| T13 | Test cases TC01–TC07 | tests/test_cases.md, tests/inputs/ | Thy | An | not needed |#23|
+| T13 | Test cases TC01–TC07 | tests/test_cases.md, tests/inputs/ | Thy | An | not needed |#24|
 
 ## AI usage
 - Claude (Thư): GitHub workflow, README structure, and help with the T02 and T03 code and flowcharts (tested and checked by Thư).
