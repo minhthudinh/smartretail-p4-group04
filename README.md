@@ -71,7 +71,7 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 | T09 | Keys 2, 3: inventory, promotion | getStock(), checkInventory(), stockStatus(), checkPromotion() | An | Kha | yes | #18 |
 | T10 | Sort and recursive binary search | sortProducts(), findProduct() | Thy | Thư | yes |#17|
 | T11 | Key 4: checkout | checkout(), confirm() | Kha | Thy | yes |#20 |
-| T12 | Slides | docs/slides.pdf | An | Kha | not needed | |
+| T12 | Slides | docs/slides.pdf | An | Kha | not needed | #25 |
 | T13 | Test cases TC01–TC07 | tests/test_cases.md, tests/inputs/ | Thy | An | not needed |#24|
 
 ## AI usage
@@ -80,4 +80,4 @@ g++ -std=c++17 -Wall -Wextra -o p4 src/*.cpp
 - Gemini (Thy): used to draft T10 code, pseudocode, flowchart layout suggestions, and Git workflow instructions, then refined in draw.io and verified/tested by Thy.
 - Claude (Thy): also used to draft tests/test_cases.md (T13) from the outputs Thy ran; Thy ran all test inputs and checked the results.
 - Claude (Kha): used to draft T11 checkout code, pseudocode, and flowchart structure, troubleshoot edge cases, and refine PR feedback; Kha drew/updated the flowcharts in draw.io, reviewed, and tested the code across datasets.
-- Gemini (An): used to clarify C++17 constraints (avoiding stoi, handling \r and integer overflow), verify edge cases for T04 utilities and T09 inventory/promotion checks, format Markdown pseudocode and flowcharts, and troubleshoot Git workflow.
+- Gemini (An): used to clarify C++17 constraints (avoiding stoi, handling \r and integer overflow), verify edge cases for T04 utilities and T09 inventory/promotion checks, format Markdown pseudocode and flowcharts, and troubleshoot Git workflow. T12 used Gemini to outline slide structure and verify technical details against the codebase and tests.
